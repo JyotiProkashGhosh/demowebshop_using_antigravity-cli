@@ -1,0 +1,14 @@
+services:
+  test-runner:
+    image: web-shop-automation:latest
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - NODE_ENV=qa
+      - BROWSER=chromium
+      - HEADLESS=true
+    volumes:
+      # Mount reports and logs to persist artifacts generated inside the container
+      - ../reports:/app/reports
+      - ../logs:/app/logs

@@ -1,0 +1,47 @@
+{
+  "invalidEmail": {
+    "email": "unregistered_user_12345@example.com",
+    "password": "Password123",
+    "description": "Unregistered email address"
+  },
+  "invalidPassword": {
+    "email": "user@example.com",
+    "password": "WrongPassword123!",
+    "description": "Incorrect password for registered email"
+  },
+  "invalidFormat": {
+    "email": "plainaddress_no_at_sign",
+    "password": "Password123",
+    "description": "Malformed email format without @"
+  },
+  "blankEmail": {
+    "email": "",
+    "password": "Password123",
+    "description": "Blank email field"
+  },
+  "blankPassword": {
+    "email": "user@example.com",
+    "password": "",
+    "description": "Blank password field"
+  },
+  "sqlInjection": {
+    "email": "admin@shop.com' OR '1'='1",
+    "password": "Password123",
+    "description": "SQL Injection payload in email"
+  },
+  "xssPayload": {
+    "email": "<script>alert('xss')</script>@example.com",
+    "password": "Password123",
+    "description": "XSS script payload inside email"
+  },
+  "unicodeCharacters": {
+    "email": "测试用户@example.com",
+    "password": "Password123",
+    "description": "Unicode characters in email address"
+  },
+  "veryLongPassword": {
+    "email": "user@example.com",
+    "password": "AveryLongPasswordThatExceedsOneHundredCharactersAndShouldVerifyInputLimitsOfFormFieldsToEnsureRobustness1234!",
+    "description": "Exceedingly long password input"
+  }
+}

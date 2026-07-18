@@ -1,0 +1,35 @@
+{
+  "name": "web-shop-automation",
+  "version": "1.0.0",
+  "description": "Enterprise-grade automation framework for Demo Web Shop using Playwright, TypeScript, and Cucumber BDD",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:regression": "cucumber-js --tags @regression",
+    "lint": "eslint \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"playwright.config.ts\"",
+    "clean": "rimraf dist reports"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@faker-js/faker": "^8.4.1",
+    "dotenv": "^16.4.5",
+    "playwright": "^1.45.1",
+    "winston": "^3.13.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.1",
+    "@types/node": "^20.14.9",
+    "allure-cucumberjs": "^3.0.0-beta.7",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.14.1",
+    "@typescript-eslint/parser": "^7.14.1",
+    "prettier": "^3.3.2",
+    "rimraf": "^5.0.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2"
+  }
+}

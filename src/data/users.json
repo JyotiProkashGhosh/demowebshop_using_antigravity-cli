@@ -1,0 +1,18 @@
+{
+  "registeredUser": {
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "user@example.com",
+    "password": "Password123",
+    "role": "User",
+    "status": "Active"
+  },
+  "adminUser": {
+    "firstName": "Admin",
+    "lastName": "User",
+    "email": "admin@example.com",
+    "password": "AdminPassword123",
+    "role": "Administrator",
+    "status": "Active"
+  }
+}
