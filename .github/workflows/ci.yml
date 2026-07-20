@@ -20,7 +20,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 24
+        node-version: '20'
         cache: 'npm'
 
     - name: Install Node Dependencies
@@ -28,7 +28,9 @@ jobs:
 
     - name: Get Playwright Version
       id: playwright-version
-      run: echo "PLAYWRIGHT_VERSION=$(node -e "console.log(require('@playwright/test/package.json').version)")" >> $GITHUB_ENV
+      run: |
+        PLAYWRIGHT_VERSION=$(node -p "require('@playwright/test/package.json').version")
+        echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> $GITHUB_ENV
 
     - name: Cache Playwright Browsers
       id: playwright-cache
@@ -69,5 +71,6 @@ jobs:
           test-results/
           allure-results/
           playwright-report/
+        if-no-files-found: ignore
         retention-days: 14
 
