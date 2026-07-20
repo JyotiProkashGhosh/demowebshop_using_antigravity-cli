@@ -1,79 +1,150 @@
-name: Playwright Automation CI
+name: Enterprise Automation CI Pipeline
 
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
-  test:
-    timeout-minutes: 30
+  lint:
+    name: Code Quality & Linting
     runs-on: ubuntu-latest
-    env:
-      CI: true
-
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
 
-    - name: Install Node Dependencies
-      run: npm ci
+      - name: Install Node Dependencies
+        run: npm ci
 
-    - name: Get Playwright Version
-      id: playwright-version
-      run: |
-        PLAYWRIGHT_VERSION=$(node -p "require('@playwright/test/package.json').version")
-        echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> $GITHUB_ENV
+      - name: Run ESLint Verification
+        run: npm run lint
 
-    - name: Cache Playwright Browsers
-      id: playwright-cache
-      uses: actions/cache@v4
-      with:
-        path: ~/.cache/ms-playwright
-        key: ${{ runner.os }}-playwright-${{ env.PLAYWRIGHT_VERSION }}
-        restore-keys: |
-          ${{ runner.os }}-playwright-
+  playwright-tests:
+    name: Native Playwright Spec Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Install Playwright Browsers & OS Dependencies
-      if: steps.playwright-cache.outputs.cache-hit != 'true'
-      run: npx playwright install --with-deps
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
 
-    - name: Install Playwright System Dependencies Only (Cache Hit)
-      if: steps.playwright-cache.outputs.cache-hit == 'true'
-      run: npx playwright install-deps
+      - name: Install Node Dependencies
+        run: npm ci
 
-    - name: Copy Environment Configuration
-      run: cp .env.example .env
+      - name: Extract Playwright Version
+        id: playwright-version
+        run: |
+          PLAYWRIGHT_VERSION=$(node -p "require('@playwright/test/package.json').version")
+          echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> $GITHUB_ENV
 
-    - name: Create Reports & Results Directories
-      run: mkdir -p reports test-results allure-results playwright-report
+      - name: Cache Playwright Browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ env.PLAYWRIGHT_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
 
-    - name: Run ESLint Verification
-      run: npm run lint
+      - name: Install Playwright Browsers & OS Dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps
 
-    - name: Run Native Playwright Spec Tests
-      run: npm run test:pw
+      - name: Install Playwright System Dependencies Only (Cache Hit)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps
 
-    - name: Run Cucumber BDD Tests
-      run: npm run test:smoke
+      - name: Copy Environment Configuration
+        run: cp .env.example .env
 
-    - name: Upload Test Reports & Artifacts
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: test-reports-${{ github.run_id }}
-        path: |
-          reports/
-          test-results/
-          allure-results/
-          playwright-report/
-        if-no-files-found: ignore
-        retention-days: 14
+      - name: Create Reports & Results Directories
+        run: mkdir -p reports test-results allure-results playwright-report
 
+      - name: Run Native Playwright Spec Tests
+        run: npm run test:pw
+
+      - name: Upload Playwright Spec Artifacts & Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-spec-reports-${{ github.run_id }}
+          path: |
+            reports/
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  cucumber-tests:
+    name: Cucumber BDD Smoke Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Extract Playwright Version
+        id: playwright-version
+        run: |
+          PLAYWRIGHT_VERSION=$(node -p "require('@playwright/test/package.json').version")
+          echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> $GITHUB_ENV
+
+      - name: Cache Playwright Browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ env.PLAYWRIGHT_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright Browsers & OS Dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps
+
+      - name: Install Playwright System Dependencies Only (Cache Hit)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps
+
+      - name: Copy Environment Configuration
+        run: cp .env.example .env
+
+      - name: Create Reports & Results Directories
+        run: mkdir -p reports logs test-results
+
+      - name: Run Cucumber BDD Smoke Suite
+        run: npm run test:smoke
+
+      - name: Upload Cucumber BDD Artifacts & Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-bdd-reports-${{ github.run_id }}
+          path: |
+            reports/
+            logs/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
