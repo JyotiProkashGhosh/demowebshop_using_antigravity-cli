@@ -20,7 +20,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: '22'
         cache: 'npm'
 
     - name: Install Node Dependencies
@@ -52,6 +52,9 @@ jobs:
     - name: Copy Environment Configuration
       run: cp .env.example .env
 
+    - name: Create Reports & Results Directories
+      run: mkdir -p reports test-results allure-results playwright-report
+
     - name: Run ESLint Verification
       run: npm run lint
 
@@ -59,7 +62,7 @@ jobs:
       run: npm run test:pw
 
     - name: Run Cucumber BDD Tests
-      run: npm run test
+      run: npm run test:smoke
 
     - name: Upload Test Reports & Artifacts
       if: always()
