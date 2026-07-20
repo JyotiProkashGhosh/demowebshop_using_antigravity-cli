@@ -45,16 +45,37 @@ export class ProductPage extends BasePage {
     this.relatedProductsComponent = new RelatedProductsComponent(page);
     this.breadcrumb = new BreadcrumbComponent(page);
 
-    this.addToCartButton = this.page.locator('.add-to-cart-button, input[id^="add-to-cart-button-"]');
-    this.addToWishlistButton = this.page.locator('.add-to-wishlist-button, input[id^="add-to-wishlist-button-"]');
-    this.compareButton = this.page.locator('.add-to-compare-list-button');
-    this.emailFriendButton = this.page.locator('.email-a-friend-button');
-    this.writeReviewLink = this.page.locator('a[href*="/productreviews/"]').first();
+    const mainProductContainer = this.page.locator('.product-essential, #product-details-form');
 
-    this.successNotificationBar = this.page.locator('#bar-notification, .bar-notification.success');
-    this.validationMessageBlock = this.page.locator(
+    this.addToCartButton = mainProductContainer
+      .getByRole('button', { name: /add to cart/i })
+      .or(mainProductContainer.locator('.add-to-cart-button, input[id^="add-to-cart-button-"]'))
+      .first();
+
+    this.addToWishlistButton = mainProductContainer
+      .getByRole('button', { name: /add to wishlist/i })
+      .or(mainProductContainer.locator('.add-to-wishlist-button, input[id^="add-to-wishlist-button-"]'))
+      .first();
+
+    this.compareButton = mainProductContainer
+      .getByRole('button', { name: /add to compare|compare/i })
+      .or(mainProductContainer.locator('.add-to-compare-list-button'))
+      .first();
+
+    this.emailFriendButton = mainProductContainer
+      .getByRole('button', { name: /email a friend/i })
+      .or(mainProductContainer.locator('.email-a-friend-button'))
+      .first();
+
+    this.writeReviewLink = mainProductContainer
+      .getByRole('link', { name: /write a review|add your review|review\(s\)/i })
+      .or(this.page.locator('a[href*="/productreviews/"]'))
+      .first();
+
+    this.successNotificationBar = this.page.locator('#bar-notification, .bar-notification.success, .bar-notification');
+    this.validationMessageBlock = this.page.getByRole('alert').or(this.page.locator(
       '.message-error, .validation-summary-errors, .field-validation-error, #bar-notification.error p, #bar-notification.error .content, #bar-notification.error'
-    );
+    ));
   }
 
   /**
@@ -129,6 +150,10 @@ export class ProductPage extends BasePage {
 
   public async setQuantity(qty: number | string): Promise<void> {
     await this.quantityComponent.setQuantity(qty);
+  }
+
+  public async enterQuantity(qty: number | string): Promise<void> {
+    await this.setQuantity(qty);
   }
 
   public async increaseQuantity(): Promise<void> {

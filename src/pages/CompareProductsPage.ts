@@ -12,9 +12,9 @@ export class CompareProductsPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.comparisonTable = this.page.locator('.compare-products-table');
-    this.clearCompareListButton = this.page.locator('.clear-list');
-    this.noDataMessage = this.page.locator('.no-data');
+    this.comparisonTable = this.page.getByRole('table').filter({ has: this.page.getByRole('row') }).or(this.page.locator('.compare-products-table'));
+    this.clearCompareListButton = this.page.getByRole('button', { name: /clear list/i }).or(this.page.locator('.clear-list'));
+    this.noDataMessage = this.page.getByText(/no products to compare|no items/i).or(this.page.locator('.no-data'));
   }
 
   /**

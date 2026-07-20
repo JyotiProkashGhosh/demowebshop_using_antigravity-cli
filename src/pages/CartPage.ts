@@ -25,14 +25,14 @@ export class CartPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.cartRows = this.page.locator('table.cart tbody tr');
-    this.updateCartButton = this.page.locator('input[name="updatecart"], .update-cart-button');
-    this.continueShoppingButton = this.page.locator('input[name="continueshopping"], .continue-shopping-button');
-    this.checkoutButton = this.page.locator('#checkout');
-    this.noDataMessage = this.page.locator('.order-summary-content, .no-data');
-    this.validationMessageBlock = this.page.locator(
+    this.cartRows = this.page.getByRole('table').getByRole('row').filter({ has: this.page.getByRole('checkbox') }).or(this.page.locator('table.cart tbody tr'));
+    this.updateCartButton = this.page.getByRole('button', { name: /update shopping cart/i }).or(this.page.locator('input[name="updatecart"], .update-cart-button'));
+    this.continueShoppingButton = this.page.getByRole('button', { name: /continue shopping/i }).or(this.page.locator('input[name="continueshopping"], .continue-shopping-button'));
+    this.checkoutButton = this.page.getByRole('button', { name: /checkout/i }).or(this.page.locator('#checkout'));
+    this.noDataMessage = this.page.getByText(/shopping cart is empty|no items/i).or(this.page.locator('.order-summary-content, .no-data'));
+    this.validationMessageBlock = this.page.getByRole('alert').or(this.page.locator(
       '.message-error, .validation-summary-errors, .field-validation-error, #bar-notification.error'
-    );
+    ));
 
     this.summaryComponent = new CartSummaryComponent(this.page, this.page.locator('.cart-total, .totals'));
     this.couponComponent = new CouponComponent(this.page);

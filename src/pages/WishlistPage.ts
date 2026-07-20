@@ -15,11 +15,11 @@ export class WishlistPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.wishlistRows = this.page.locator('table.cart tbody tr');
-    this.updateWishlistButton = this.page.locator('input[name="updatewishlist"], .update-wishlist-button');
-    this.addToCartButton = this.page.locator('input[name="addtocartbutton"], .wishlist-add-to-cart-button');
-    this.noDataMessage = this.page.locator('.wishlist-content, .no-data');
-    this.shareLink = this.page.locator('a.share-link, .share-info a');
+    this.wishlistRows = this.page.getByRole('table').getByRole('row').filter({ has: this.page.getByRole('checkbox') }).or(this.page.locator('table.cart tbody tr'));
+    this.updateWishlistButton = this.page.getByRole('button', { name: /update wishlist/i }).or(this.page.locator('input[name="updatewishlist"], .update-wishlist-button'));
+    this.addToCartButton = this.page.getByRole('button', { name: /add to cart/i }).or(this.page.locator('input[name="addtocartbutton"], .wishlist-add-to-cart-button'));
+    this.noDataMessage = this.page.getByText(/wishlist is empty|no items/i).or(this.page.locator('.wishlist-content, .no-data'));
+    this.shareLink = this.page.getByRole('link', { name: /share|wishlist URL/i }).or(this.page.locator('a.share-link, .share-info a'));
   }
 
   public override async open(url = '/wishlist'): Promise<Response | null> {

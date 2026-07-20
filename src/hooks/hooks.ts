@@ -40,10 +40,23 @@ Before(async function (this: CustomWorld, scenario) {
   this.browser = globalBrowser;
   logger.info(`Hooks: Starting Scenario - "${scenario.pickle.name}"`);
 
-  // Create isolated browser context with custom viewport and video directory
+  // Check if scenario requires pre-authenticated storageState
+  const storageStatePath = path.join(process.cwd(), 'playwright', '.auth', 'user.json');
+  const isAuthTagged = scenario.pickle.tags.some(
+    (tag) => tag.name.toLowerCase() === '@authenticated' || tag.name.toLowerCase() === '@reusesession'
+  );
+  const storageStateToUse = isAuthTagged && fs.existsSync(storageStatePath) ? storageStatePath : undefined;
+
+  if (storageStateToUse) {
+    logger.info(`Hooks: Loading pre-authenticated storage state from ${storageStatePath}`);
+  }
+
+  // Create isolated browser context with custom viewport, storage state, and video directory
   const videoDir = path.join(process.cwd(), 'reports', 'videos');
   this.context = await this.browser.newContext({
+    baseURL: config.baseUrl,
     viewport: config.viewport,
+    storageState: storageStateToUse,
     recordVideo: config.video !== 'off' ? { dir: videoDir } : undefined,
   });
 

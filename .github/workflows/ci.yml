@@ -1,4 +1,4 @@
-name: Playwright Cucumber CI
+name: Playwright Automation CI
 
 on:
   push:
@@ -10,6 +10,8 @@ jobs:
   test:
     timeout-minutes: 30
     runs-on: ubuntu-latest
+    env:
+      CI: true
 
     steps:
     - name: Checkout Code
@@ -18,10 +20,10 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-size: 20
+        node-version: 20
         cache: 'npm'
 
-    - name: Install Dependencies
+    - name: Install Node Dependencies
       run: npm ci
 
     - name: Get Playwright Version
@@ -29,32 +31,43 @@ jobs:
       run: echo "PLAYWRIGHT_VERSION=$(node -e "console.log(require('@playwright/test/package.json').version)")" >> $GITHUB_ENV
 
     - name: Cache Playwright Browsers
-      id: cache-playwright
+      id: playwright-cache
       uses: actions/cache@v4
       with:
         path: ~/.cache/ms-playwright
-        key: playwright-browsers-${{ env.PLAYWRIGHT_VERSION }}-${{ runner.os }}
+        key: ${{ runner.os }}-playwright-${{ env.PLAYWRIGHT_VERSION }}
+        restore-keys: |
+          ${{ runner.os }}-playwright-
 
-    - name: Install Playwright Browsers (If Not Cached)
-      if: steps.cache-playwright.outputs.cache-hit != 'true'
+    - name: Install Playwright Browsers & OS Dependencies
+      if: steps.playwright-cache.outputs.cache-hit != 'true'
       run: npx playwright install --with-deps
 
-    - name: Install System Dependencies (If Cached)
-      if: steps.cache-playwright.outputs.cache-hit == 'true'
+    - name: Install Playwright System Dependencies Only (Cache Hit)
+      if: steps.playwright-cache.outputs.cache-hit == 'true'
       run: npx playwright install-deps
 
-    - name: Copy Env Configuration
+    - name: Copy Environment Configuration
       run: cp .env.example .env
 
-    - name: Run E2E Tests
+    - name: Run ESLint Verification
+      run: npm run lint
+
+    - name: Run Native Playwright Spec Tests
+      run: npm run test:pw
+
+    - name: Run Cucumber BDD Tests
       run: npm run test
 
-    - name: Upload Test Reports
+    - name: Upload Test Reports & Artifacts
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports
+        name: test-reports-${{ github.run_id }}
         path: |
           reports/
+          test-results/
           allure-results/
+          playwright-report/
         retention-days: 14
+

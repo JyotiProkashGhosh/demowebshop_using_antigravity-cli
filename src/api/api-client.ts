@@ -86,5 +86,49 @@ export class ApiClient {
       throw error;
     }
   }
+
+  // ==========================================
+  // FAST STATE PRE-CONDITIONING HELPERS
+  // ==========================================
+
+  /**
+   * Registers a new user directly via HTTP POST form-data, bypassing UI forms for fast setup.
+   */
+  public async registerUserViaApi(userData: {
+    gender?: 'M' | 'F';
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+  }): Promise<APIResponse> {
+    logger.info(`ApiClient: Performing fast API user registration for ${userData.email}`);
+    const url = `${config.baseUrl}/register`;
+    return await this.post(url, {
+      form: {
+        Gender: userData.gender || 'M',
+        FirstName: userData.firstName,
+        LastName: userData.lastName,
+        Email: userData.email,
+        Password: userData.password,
+        ConfirmPassword: userData.password,
+        'register-button': 'Register',
+      },
+    });
+  }
+
+  /**
+   * Authenticates user directly via HTTP POST form-data to acquire session cookies without UI rendering.
+   */
+  public async loginViaApi(credentials: { email: string; password: string }): Promise<APIResponse> {
+    logger.info(`ApiClient: Performing fast API authentication for ${credentials.email}`);
+    const url = `${config.baseUrl}/login`;
+    return await this.post(url, {
+      form: {
+        Email: credentials.email,
+        Password: credentials.password,
+        RememberMe: 'false',
+      },
+    });
+  }
 }
 export default ApiClient;

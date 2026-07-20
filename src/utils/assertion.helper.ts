@@ -199,4 +199,52 @@ export class AssertionHelper {
       throw error;
     }
   }
+
+  // ==========================================
+  // SOFT ASSERTION HELPERS (NON-BLOCKING)
+  // ==========================================
+
+  /**
+   * Soft assertion: verifies element text without immediately aborting test execution.
+   */
+  public static async verifyTextSoft(
+    locator: Locator,
+    expectedText: string,
+    options?: { timeout?: number }
+  ): Promise<void> {
+    logger.info(`Assertion (Soft): Verifying text contains "${expectedText}"`);
+    await expect.soft(locator).toContainText(expectedText, options);
+  }
+
+  /**
+   * Soft assertion: verifies element visibility without immediately aborting test execution.
+   */
+  public static async verifyVisibleSoft(locator: Locator, options?: { timeout?: number }): Promise<void> {
+    logger.info('Assertion (Soft): Verifying element is visible.');
+    await expect.soft(locator).toBeVisible(options);
+  }
+
+  /**
+   * Soft assertion: verifies page title without immediately aborting test execution.
+   */
+  public static async verifyTitleSoft(
+    page: Page,
+    expectedTitle: string | RegExp,
+    options?: { timeout?: number }
+  ): Promise<void> {
+    logger.info(`Assertion (Soft): Verifying page title is "${expectedTitle}"`);
+    await expect.soft(page).toHaveTitle(expectedTitle, options);
+  }
+
+  /**
+   * Soft assertion: verifies URL without immediately aborting test execution.
+   */
+  public static async verifyURLSoft(
+    page: Page,
+    expectedUrl: string | RegExp,
+    options?: { timeout?: number }
+  ): Promise<void> {
+    logger.info(`Assertion (Soft): Verifying URL matches "${expectedUrl}"`);
+    await expect.soft(page).toHaveURL(expectedUrl, options);
+  }
 }

@@ -23,8 +23,8 @@ export class MiniCartPage extends BasePage {
   }
 
   public async viewWishlist(): Promise<void> {
-    // Open wishlist directly
-    await this.page.locator('#topwishlistlink a').click();
+    // Open wishlist directly via user-facing link role with fallback
+    await this.page.getByRole('link', { name: /wishlist/i }).first().or(this.page.locator('#topwishlistlink a')).click();
   }
 
   public async getMiniCartItems(): Promise<{ name: string; quantity: number; price: number }[]> {

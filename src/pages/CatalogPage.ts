@@ -26,12 +26,12 @@ export class CatalogPage extends BasePage {
     this.sortComponent = new SortComponent(page);
     this.filterComponent = new FilterComponent(page);
 
-    this.compareProductsLink = this.page.locator('a[href*="/compareproducts"]');
-    this.comparisonTable = this.page.locator('.compare-products-table');
+    this.compareProductsLink = this.page.getByRole('link', { name: /compare/i }).or(this.page.locator('a[href*="/compareproducts"]'));
+    this.comparisonTable = this.page.getByRole('table').filter({ has: this.page.getByRole('row') }).or(this.page.locator('.compare-products-table'));
     this.productCards = this.page.locator(
       '.product-grid .product-item, .product-grid .item-box, .product-list .product-item, .product-list .item-box'
     );
-    this.clearCompareListButton = this.page.locator('.clear-list');
+    this.clearCompareListButton = this.page.getByRole('button', { name: /clear list/i }).or(this.page.locator('.clear-list'));
   }
 
   /**

@@ -7,6 +7,7 @@ import { AssertionHelper } from '../utils/assertion.helper';
 import { config } from '../config/environment';
 import { LoginCredentials } from '../models/LoginCredentials';
 import { logger } from '../logger/logger';
+import { ApiClient } from '../api/api-client';
 
 /**
  * AuthenticationFlow is a Business Flow Orchestrator.
@@ -119,6 +120,19 @@ export class AuthenticationFlow {
   public async loginAsGuest(): Promise<void> {
     logger.info('AuthenticationFlow: Executing navigation flow as Guest');
     await this.navigation.navigateToHome();
+  }
+
+  /**
+   * Performs fast API authentication bypassing UI form entry.
+   */
+  public async loginViaApiFast(credentials: LoginCredentials, page: Page): Promise<void> {
+    logger.info(`AuthenticationFlow: Executing fast API pre-conditioned login for: ${credentials.email}`);
+    const apiClient = new ApiClient(page.request);
+    await apiClient.loginViaApi({
+      email: credentials.email,
+      password: credentials.password || '',
+    });
+    await page.goto(config.baseUrl);
   }
 }
 export default AuthenticationFlow;

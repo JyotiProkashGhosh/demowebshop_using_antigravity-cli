@@ -4,7 +4,6 @@ import { CustomWorld } from '../../fixtures/custom-world';
 import { LoginPage } from '../../pages/LoginPage';
 import { HeaderComponent } from '../../components/HeaderComponent';
 import { AuthenticationFlow } from '../../flows/AuthenticationFlow';
-import { AssertionHelper } from '../../utils/assertion.helper';
 import { config } from '../../config/environment';
 
 // Import JSON test data profiles
@@ -97,17 +96,17 @@ Then('the user should be logged out', async function (this: CustomWorld) {
 
 Then('a validation message {string} should be displayed', async function (this: CustomWorld, expectedMsg: string) {
   const loginPage = this.pageFactory!.getPage(LoginPage);
-  await AssertionHelper.verifyText(loginPage.validationSummary, expectedMsg);
+  await expect(loginPage.validationSummary).toContainText(expectedMsg);
 });
 
 Then('an email error {string} should be displayed', async function (this: CustomWorld, expectedMsg: string) {
   const loginPage = this.pageFactory!.getPage(LoginPage);
-  await AssertionHelper.verifyText(loginPage.emailValidationError, expectedMsg);
+  await expect(loginPage.emailValidationError).toContainText(expectedMsg);
 });
 
 Then('a password error {string} should be displayed', async function (this: CustomWorld, expectedMsg: string) {
   const loginPage = this.pageFactory!.getPage(LoginPage);
-  await AssertionHelper.verifyText(loginPage.passwordValidationError, expectedMsg);
+  await expect(loginPage.passwordValidationError).toContainText(expectedMsg);
 });
 
 When('the user refreshes the browser', async function (this: CustomWorld) {
@@ -130,7 +129,7 @@ When(
 );
 
 Then('the user should be redirected to the Login page', async function (this: CustomWorld) {
-  await AssertionHelper.verifyURL(this.page!, /.*\/login.*/);
+  await expect(this.page!).toHaveURL(/.*\/login.*/);
 });
 
 Then('the page URL should contain {string}', async function (this: CustomWorld, urlPart: string) {
@@ -186,5 +185,5 @@ Then('the user should be logged in on the new tab as {string}', async function (
 
 Then('the email input field should be visible', async function (this: CustomWorld) {
   const loginPage = this.pageFactory!.getPage(LoginPage);
-  await AssertionHelper.verifyVisible(loginPage.emailInput);
+  await expect(loginPage.emailInput).toBeVisible();
 });

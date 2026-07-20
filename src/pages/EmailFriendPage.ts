@@ -15,12 +15,12 @@ export class EmailFriendPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.friendEmailInput = this.page.locator('#FriendEmail');
-    this.yourEmailInput = this.page.locator('#YourEmailAddress');
-    this.personalMessageInput = this.page.locator('#PersonalMessage');
-    this.submitButton = this.page.locator('input[name="send-email"]');
-    this.successMessage = this.page.locator('.result, .page-body .result');
-    this.errorMessage = this.page.locator('.message-error, .validation-summary-errors, .field-validation-error');
+    this.friendEmailInput = this.page.getByLabel("Friend's email:", { exact: false }).or(this.page.locator('#FriendEmail'));
+    this.yourEmailInput = this.page.getByLabel('Your email address:', { exact: false }).or(this.page.locator('#YourEmailAddress'));
+    this.personalMessageInput = this.page.getByLabel('Personal message:', { exact: false }).or(this.page.locator('#PersonalMessage'));
+    this.submitButton = this.page.getByRole('button', { name: /send email/i }).or(this.page.locator('input[name="send-email"]'));
+    this.successMessage = this.page.getByText('Your message has been sent', { exact: false }).or(this.page.locator('.result, .page-body .result'));
+    this.errorMessage = this.page.getByRole('alert').or(this.page.locator('.message-error, .validation-summary-errors, .field-validation-error'));
   }
 
   /**

@@ -1,39 +1,38 @@
 import { defineConfig, devices } from '@playwright/test';
 import { config } from './src/config/environment';
+import * as path from 'path';
+
+export const STORAGE_STATE = path.join(__dirname, 'playwright/.auth/user.json');
 
 /**
- * Playwright Configuration file.
- * Integrates directly with our Environment Manager to dynamically determine base settings
- * such as URLs, timeouts, browsers, viewport sizes, retries, and recording options.
+ * Playwright Configuration file adhering to playwright-e2e.SKILL.md standards:
+ * - Native spec detection (*.spec.ts)
+ * - Parallel execution enabled
+ * - StorageState authentication setup project
+ * - Web-first timeouts, traces, screenshots, and multi-browser projects
  */
 export default defineConfig({
-  // Locate Playwright spec tests
   testDir: './src/tests',
+  testMatch: ['**/*.setup.ts', '**/*.spec.ts'],
 
-  // Set execution timeouts
+  // Execution timeouts
   timeout: config.timeouts.global,
   expect: {
     timeout: config.timeouts.action,
   },
 
-  // Enforce parallel test runs
+  // Enforce parallel test runs & retry configuration
   fullyParallel: true,
-
-  // Fail build on CI if test.only is left in code
   forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 2 : undefined,
 
-  // Setup retry attempts
-  retries: config.retries,
-
-  // Setup workers
-  workers: process.env.CI ? 4 : undefined,
-
-  // Setup reporters (HTML, JSON, JUnit, Allure foundation)
+  // Multi-reporter configuration (HTML, JSON, JUnit, Allure)
   reporter: [
     ['html', { outputFolder: 'reports/playwright-html', open: 'never' }],
     ['json', { outputFile: 'reports/playwright-report.json' }],
     ['junit', { outputFile: 'reports/playwright-junit.xml' }],
-    ['allure-playwright', { outputFolder: 'allure-results' }],
+    process.env.CI ? ['github'] : ['list'],
   ],
 
   // Core configurations shared across projects
@@ -42,32 +41,44 @@ export default defineConfig({
     actionTimeout: config.timeouts.action,
     navigationTimeout: config.timeouts.navigation,
 
-    // Viewport dimensions
     viewport: config.viewport,
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
 
-    // Trace, video and screenshot collection settings
-    trace: config.trace,
-    video: config.video,
-    screenshot: config.screenshot,
-
-    // Set bypass CSP and ignore HTTPS errors for dev/testing environments
     bypassCSP: true,
     ignoreHTTPSErrors: true,
   },
 
-  // Supported target browsers and emulations
+  // Project setup & multi-browser configurations
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: STORAGE_STATE,
+      },
+      dependencies: ['setup'],
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: STORAGE_STATE,
+      },
+      dependencies: ['setup'],
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: STORAGE_STATE,
+      },
+      dependencies: ['setup'],
     },
   ],
 });

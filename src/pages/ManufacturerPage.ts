@@ -24,11 +24,11 @@ export class ManufacturerPage extends BasePage {
     this.sortComponent = new SortComponent(page);
     this.filterComponent = new FilterComponent(page);
 
-    this.pageTitle = this.page.locator('.page-title h1');
+    this.pageTitle = this.page.getByRole('heading', { level: 1 }).or(this.page.locator('.page-title h1'));
     this.productCards = this.page.locator(
       '.product-grid .product-item, .product-grid .item-box, .product-list .product-item, .product-list .item-box'
     );
-    this.manufacturerLinks = this.page.locator('.manufacturer-grid a, a[href*="/manufacturer/"]');
+    this.manufacturerLinks = this.page.getByRole('link').filter({ hasText: /[a-zA-Z]+/ }).or(this.page.locator('.manufacturer-grid a, a[href*="/manufacturer/"]'));
   }
 
   /**
@@ -52,7 +52,7 @@ export class ManufacturerPage extends BasePage {
    */
   public async getManufacturerTitle(): Promise<string> {
     logger.debug('ManufacturerPage: Retrieving manufacturer page title');
-    return await this.getText(this.pageTitle);
+    return await this.pageTitle.innerText();
   }
 
   /**

@@ -32,7 +32,7 @@ export class CategoryPage extends BasePage {
     this.filterComponent = new FilterComponent(page);
     this.pagination = new PaginationComponent(page);
 
-    this.pageTitle = this.page.locator('.page-title h1');
+    this.pageTitle = this.page.getByRole('heading', { level: 1 }).or(this.page.locator('.page-title h1'));
     this.productCards = this.page.locator(
       '.product-grid .product-item, .product-grid .item-box, .product-list .product-item, .product-list .item-box'
     );
@@ -81,7 +81,7 @@ export class CategoryPage extends BasePage {
    */
   public async getCategoryTitle(): Promise<string> {
     logger.debug('CategoryPage: Retrieving category title');
-    return await this.getText(this.pageTitle);
+    return await this.pageTitle.innerText();
   }
 
   /**

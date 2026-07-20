@@ -21,8 +21,8 @@ export class RegisterPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.formComponent = new RegistrationFormComponent(page);
-    this.successResultText = this.page.locator('.page-body .result');
-    this.continueButton = this.page.locator('.register-next-step-button, .register-continue-button');
+    this.successResultText = this.page.getByText('Your registration completed', { exact: false }).or(this.page.locator('.result'));
+    this.continueButton = this.page.getByRole('button', { name: 'Continue' }).or(this.page.locator('.register-continue-button'));
   }
 
   /**
@@ -96,7 +96,7 @@ export class RegisterPage extends BasePage {
    */
   public async clickContinue(): Promise<void> {
     logger.info('RegisterPage: Clicking Continue button');
-    await this.click(this.continueButton);
+    await this.continueButton.click();
   }
 
   /**
@@ -104,7 +104,7 @@ export class RegisterPage extends BasePage {
    */
   public async getSuccessMessage(): Promise<string> {
     logger.debug('RegisterPage: Retrieving registration success message');
-    return await this.getText(this.successResultText);
+    return await this.successResultText.innerText();
   }
 
   /**
@@ -112,7 +112,7 @@ export class RegisterPage extends BasePage {
    */
   public async getValidationMessage(): Promise<string> {
     logger.debug('RegisterPage: Retrieving validation summary error message');
-    return await this.getText(this.formComponent.validationSummary);
+    return await this.formComponent.validationSummary.innerText();
   }
 
   /**
@@ -120,7 +120,7 @@ export class RegisterPage extends BasePage {
    */
   public async getFirstNameValidation(): Promise<string> {
     logger.debug('RegisterPage: Retrieving FirstName validation error');
-    return await this.getText(this.formComponent.firstNameValidationError);
+    return await this.formComponent.firstNameValidationError.innerText();
   }
 
   /**
@@ -128,7 +128,7 @@ export class RegisterPage extends BasePage {
    */
   public async getLastNameValidation(): Promise<string> {
     logger.debug('RegisterPage: Retrieving LastName validation error');
-    return await this.getText(this.formComponent.lastNameValidationError);
+    return await this.formComponent.lastNameValidationError.innerText();
   }
 
   /**
@@ -136,7 +136,7 @@ export class RegisterPage extends BasePage {
    */
   public async getEmailValidation(): Promise<string> {
     logger.debug('RegisterPage: Retrieving Email validation error');
-    return await this.getText(this.formComponent.emailValidationError);
+    return await this.formComponent.emailValidationError.innerText();
   }
 
   /**
@@ -144,7 +144,7 @@ export class RegisterPage extends BasePage {
    */
   public async getPasswordValidation(): Promise<string> {
     logger.debug('RegisterPage: Retrieving Password validation error');
-    return await this.getText(this.formComponent.passwordValidationError);
+    return await this.formComponent.passwordValidationError.innerText();
   }
 
   /**
@@ -152,7 +152,7 @@ export class RegisterPage extends BasePage {
    */
   public async getConfirmPasswordValidation(): Promise<string> {
     logger.debug('RegisterPage: Retrieving ConfirmPassword validation error');
-    return await this.getText(this.formComponent.confirmPasswordValidationError);
+    return await this.formComponent.confirmPasswordValidationError.innerText();
   }
 
   /**

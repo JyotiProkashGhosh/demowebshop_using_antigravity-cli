@@ -15,13 +15,13 @@ export class ProductReviewPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.reviewTitleInput = this.page.locator('#AddProductReview_Title');
-    this.reviewTextInput = this.page.locator('#AddProductReview_ReviewText');
-    this.submitButton = this.page.locator('input[name="add-review"], .write-product-review-button');
-    this.successMessage = this.page.locator('.page-body > .result, .page-body div.result, .result').first();
-    this.errorMessage = this.page
+    this.reviewTitleInput = this.page.getByLabel('Review title:', { exact: false }).or(this.page.locator('#AddProductReview_Title'));
+    this.reviewTextInput = this.page.getByLabel('Review text:', { exact: false }).or(this.page.locator('#AddProductReview_ReviewText'));
+    this.submitButton = this.page.getByRole('button', { name: /submit review/i }).or(this.page.locator('input[name="add-review"], .write-product-review-button'));
+    this.successMessage = this.page.getByText('Product review is successfully added', { exact: false }).or(this.page.locator('.page-body > .result, .page-body div.result, .result').first());
+    this.errorMessage = this.page.getByRole('alert').or(this.page
       .locator('.validation-summary-errors li, .field-validation-error, .message-error')
-      .filter({ hasText: /[a-zA-Z]+/ });
+      .filter({ hasText: /[a-zA-Z]+/ }));
   }
 
   /**

@@ -20,9 +20,9 @@ export class HomePage extends BasePage {
     this.categoryMenu = new CategoryMenuComponent(page);
     this.header = new HeaderComponent(page);
 
-    // Top-right header search box
-    this.searchInput = this.page.locator('#small-searchterms');
-    this.searchButton = this.page.locator('input[type="submit"], .search-box-button');
+    // Top-right header search box using user-facing locators
+    this.searchInput = this.page.getByPlaceholder('Search store', { exact: false }).or(this.page.locator('#small-searchterms'));
+    this.searchButton = this.page.getByRole('button', { name: /search/i }).or(this.page.locator('.search-box-button'));
 
     this.featuredProductCards = this.page.locator(
       '.home-page-product-grid .product-item, .home-page-product-grid .item-box'
