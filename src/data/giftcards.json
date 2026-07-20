@@ -1,0 +1,10 @@
+{
+  "invalidGiftCard": {
+    "code": "INVALID_GC_123",
+    "expectedMessage": "was not found"
+  },
+  "expiredGiftCard": {
+    "code": "EXPIRED_GC_456",
+    "expectedMessage": "expired"
+  }
+}

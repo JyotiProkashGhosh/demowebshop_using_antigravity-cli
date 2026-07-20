@@ -14,3 +14,23 @@ export interface ProductModel {
   readonly price: number;
   readonly quantity: number;
 }
+
+export * from './RegistrationUser';
+export * from './RegistrationResult';
+export * from './ValidationMessage';
+export * from './SearchCriteria';
+export * from './SearchResult';
+export * from './Category';
+export * from './ProductSummary';
+export * from './Manufacturer';
+export * from './Product';
+export * from './ProductAttribute';
+export * from './ProductOption';
+export * from './ProductReview';
+export * from './PriceInfo';
+export * from './CartItem';
+export * from './ShoppingCart';
+export * from './Wishlist';
+export * from './Coupon';
+export * from './GiftCard';
+export * from './ShippingEstimate';

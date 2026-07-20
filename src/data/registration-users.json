@@ -1,0 +1,26 @@
+{
+  "validMaleUser": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "johndoe.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "validFemaleUser": {
+    "gender": "Female",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "janesmith.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "allFieldsUser": {
+    "gender": "Male",
+    "firstName": "Alex",
+    "lastName": "Jones",
+    "email": "alexjones.test@example.com",
+    "password": "SecurePassword123!",
+    "confirmPassword": "SecurePassword123!"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "negativeQty": {
+    "qty": "-5",
+    "expectedMessage": "should be positive"
+  },
+  "decimalQty": {
+    "qty": "1.5",
+    "expectedMessage": "number"
+  },
+  "zeroQty": {
+    "qty": "0",
+    "expectedMessage": ""
+  },
+  "largeQty": {
+    "qty": "999999",
+    "expectedMessage": "maximum"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "blankFirstName": {
+    "gender": "Male",
+    "firstName": "",
+    "lastName": "Doe",
+    "email": "blankfn.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "First name is required."
+  },
+  "blankLastName": {
+    "gender": "Female",
+    "firstName": "Jane",
+    "lastName": "",
+    "email": "blankln.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Last name is required."
+  },
+  "blankEmail": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Email is required."
+  },
+  "invalidEmail": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "invalidemail.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "blankPassword": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "blankpass.test@example.com",
+    "password": "",
+    "confirmPassword": "Password123",
+    "validationMessage": "Password is required."
+  },
+  "passwordTooShort": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "shortpass.test@example.com",
+    "password": "123",
+    "confirmPassword": "123",
+    "validationMessage": "The password should have at least 6 characters."
+  },
+  "passwordMismatch": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "mismatch.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password456",
+    "validationMessage": "The password and confirmation password do not match."
+  },
+  "blankConfirmPassword": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "blankconf.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "",
+    "validationMessage": "Password is required."
+  },
+  "emailNoAt": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "plainaddress",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailSpecialChars": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "#@%^%#$@#$@#.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailNoUsername": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailWithFriendlyName": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "Joe Smith <email@example.com>",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailNoAtAndNoDot": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "email.example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailMultipleAts": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "email@example@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailPrependedDot": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": ".email@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailAppendedDot": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "email.@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  },
+  "emailDoubleDots": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "email..email@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "Wrong email"
+  }
+}

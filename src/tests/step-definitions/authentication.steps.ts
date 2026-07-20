@@ -37,7 +37,10 @@ Given('the user is on the Login page', async function (this: CustomWorld) {
 
 When('the user enters email {string}', async function (this: CustomWorld, emailKey: string) {
   const loginPage = this.pageFactory!.getPage(LoginPage);
-  const email = usersRecord[emailKey]?.email ?? invalidUsersRecord[emailKey]?.email ?? emailKey;
+  let email = usersRecord[emailKey]?.email ?? invalidUsersRecord[emailKey]?.email ?? emailKey;
+  if (emailKey === 'registeredUser' && this.scenarioContext.get('currentUserEmail')) {
+    email = this.scenarioContext.get('currentUserEmail') as string;
+  }
   await loginPage.enterEmail(email);
 });
 
@@ -56,7 +59,10 @@ When(
   'the user logs in with email {string} and password {string}',
   async function (this: CustomWorld, emailKey: string, passwordKey: string) {
     const flow = new AuthenticationFlow(this.page!, this.pageFactory!);
-    const email = usersRecord[emailKey]?.email ?? invalidUsersRecord[emailKey]?.email ?? emailKey;
+    let email = usersRecord[emailKey]?.email ?? invalidUsersRecord[emailKey]?.email ?? emailKey;
+    if (emailKey === 'registeredUser' && this.scenarioContext.get('currentUserEmail')) {
+      email = this.scenarioContext.get('currentUserEmail') as string;
+    }
     const password = usersRecord[passwordKey]?.password ?? invalidUsersRecord[passwordKey]?.password ?? passwordKey;
     await flow.loginWithCredentials({ email, password });
   }
@@ -77,7 +83,10 @@ When('the user logs out', async function (this: CustomWorld) {
 
 Then('the user should be logged in as {string}', async function (this: CustomWorld, emailKey: string) {
   const flow = new AuthenticationFlow(this.page!, this.pageFactory!);
-  const email = usersRecord[emailKey]?.email ?? emailKey;
+  let email = usersRecord[emailKey]?.email ?? emailKey;
+  if (emailKey === 'registeredUser' && this.scenarioContext.get('currentUserEmail')) {
+    email = this.scenarioContext.get('currentUserEmail') as string;
+  }
   await flow.verifyLoggedIn(email);
 });
 
@@ -162,7 +171,10 @@ When('the user opens a new browser tab and navigates to the home page', async fu
 });
 
 Then('the user should be logged in on the new tab as {string}', async function (this: CustomWorld, emailKey: string) {
-  const email = usersRecord[emailKey]?.email ?? emailKey;
+  let email = usersRecord[emailKey]?.email ?? emailKey;
+  if (emailKey === 'registeredUser' && this.scenarioContext.get('currentUserEmail')) {
+    email = this.scenarioContext.get('currentUserEmail') as string;
+  }
   const pages = this.context!.pages();
   const newPage = pages[pages.length - 1];
 

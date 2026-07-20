@@ -1,0 +1,12 @@
+{
+  "validKeywords": {
+    "books": "Book",
+    "computers": "Computer",
+    "electronics": "Smartphone",
+    "shoes": "Blue and green Sneaker",
+    "jewelry": "Diamond",
+    "partialBook": "Boo",
+    "partialComp": "Comp",
+    "giftcard": "Gift Card"
+  }
+}

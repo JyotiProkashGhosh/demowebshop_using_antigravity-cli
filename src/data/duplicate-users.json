@@ -1,0 +1,11 @@
+{
+  "duplicateUser": {
+    "gender": "Male",
+    "firstName": "Duplicate",
+    "lastName": "User",
+    "email": "user@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123",
+    "validationMessage": "The specified email already exists"
+  }
+}

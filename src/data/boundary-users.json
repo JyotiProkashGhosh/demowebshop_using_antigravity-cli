@@ -1,0 +1,66 @@
+{
+  "unicodeUser": {
+    "gender": "Female",
+    "firstName": "Иван",
+    "lastName": "Петров",
+    "email": "unicode.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "specialCharUser": {
+    "gender": "Male",
+    "firstName": "John-O'Connor",
+    "lastName": "Smith-Jones",
+    "email": "specialchar.test@example.com",
+    "password": "Password123!",
+    "confirmPassword": "Password123!"
+  },
+  "mixedCaseEmailUser": {
+    "gender": "Male",
+    "firstName": "Mixed",
+    "lastName": "Case",
+    "email": "MixedCase.Test@Example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "veryLongFirstName": {
+    "gender": "Male",
+    "firstName": "JohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohnJohn",
+    "lastName": "Doe",
+    "email": "longfn.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "sqlInjectionUser": {
+    "gender": "Male",
+    "firstName": "John' OR '1'='1",
+    "lastName": "Doe",
+    "email": "sqli.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "xssPayloadUser": {
+    "gender": "Male",
+    "firstName": "<script>alert('xss')</script>",
+    "lastName": "Doe",
+    "email": "xss.test@example.com",
+    "password": "Password123",
+    "confirmPassword": "Password123"
+  },
+  "passwordXss": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "inject1.test@example.com",
+    "password": "<script>alert(1)</script>",
+    "confirmPassword": "<script>alert(1)</script>"
+  },
+  "passwordSqlInjection": {
+    "gender": "Male",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "inject2.test@example.com",
+    "password": "Password123'; DROP TABLE Customers;--",
+    "confirmPassword": "Password123'; DROP TABLE Customers;--"
+  }
+}

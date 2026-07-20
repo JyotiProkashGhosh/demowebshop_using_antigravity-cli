@@ -1,0 +1,14 @@
+{
+  "invalidCoupon": {
+    "code": "INVALID_COUPON_123",
+    "expectedMessage": "was not found"
+  },
+  "expiredCoupon": {
+    "code": "EXPIRED_COUPON_456",
+    "expectedMessage": "expired"
+  },
+  "emptyCoupon": {
+    "code": "",
+    "expectedMessage": "Enter coupon code"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "veryLongKeyword": {
+    "keyword": "verylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeywordverylongkeyword"
+  },
+  "oneCharacter": {
+    "keyword": "a"
+  },
+  "leadingSpaces": {
+    "keyword": "   Book"
+  },
+  "trailingSpaces": {
+    "keyword": "Book   "
+  },
+  "sqlInjection": {
+    "keyword": "' OR '1'='1"
+  },
+  "xssPayload": {
+    "keyword": "<script>alert('xss')</script>"
+  }
+}

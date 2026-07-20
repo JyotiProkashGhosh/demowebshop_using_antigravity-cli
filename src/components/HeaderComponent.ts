@@ -19,7 +19,7 @@ export class HeaderComponent extends BaseComponent {
     this.loginLink = this.root.locator('.ico-login');
     this.registerLink = this.root.locator('.ico-register');
     this.logoutLink = this.root.locator('.ico-logout');
-    this.myAccountLink = this.root.locator('.account');
+    this.myAccountLink = this.root.locator('.header-links .account').first();
     this.shoppingCartLink = this.root.locator('.ico-cart');
     this.wishlistLink = this.root.locator('.ico-wishlist');
   }

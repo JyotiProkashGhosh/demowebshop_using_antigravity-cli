@@ -5,7 +5,10 @@ Feature: Demo Web Shop - Authentication Suite
   So that I can access my account details and shopping cart
 
   Background:
-    Given the user is on the Login page
+    Given the user is on the Registration page
+    And the user registers with valid user key "validMaleUser"
+    And the user logs out
+    And the user is on the Login page
 
   # ==========================================
   # POSITIVE AUTHENTICATION SCENARIOS

@@ -1,0 +1,6 @@
+{
+  "maxQty": {
+    "qty": "10000",
+    "expectedMessage": "The maximum quantity allowed"
+  }
+}

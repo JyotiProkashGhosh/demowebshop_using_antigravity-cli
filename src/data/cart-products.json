@@ -1,0 +1,20 @@
+{
+  "simpleBook": {
+    "key": "computingBook",
+    "name": "Computing and Internet",
+    "urlPath": "/computing-and-internet",
+    "price": 10.00
+  },
+  "giftCardProduct": {
+    "key": "fiveDollarGiftCard",
+    "name": "$5 Virtual Gift Card",
+    "urlPath": "/5-virtual-gift-card",
+    "price": 5.00
+  },
+  "sneakerProduct": {
+    "key": "sneaker",
+    "name": "Blue and green Sneaker",
+    "urlPath": "/blue-and-green-sneaker",
+    "price": 11.00
+  }
+}

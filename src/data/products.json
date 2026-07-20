@@ -1,0 +1,40 @@
+{
+  "computingBook": {
+    "id": "13",
+    "name": "Computing and Internet",
+    "urlPath": "/computing-and-internet",
+    "sku": "COMP_INT_1",
+    "price": 10.00,
+    "description": "Get to know everything about computing and the internet."
+  },
+  "fictionBook": {
+    "id": "45",
+    "name": "Fiction",
+    "urlPath": "/fiction",
+    "price": 24.00
+  },
+  "cheapComputer": {
+    "id": "72",
+    "name": "Build your own cheap computer",
+    "urlPath": "/build-your-cheap-own-computer",
+    "price": 800.00
+  },
+  "smartphone": {
+    "id": "43",
+    "name": "Smartphone",
+    "urlPath": "/smartphone",
+    "price": 100.00
+  },
+  "sneaker": {
+    "id": "28",
+    "name": "Blue and green Sneaker",
+    "urlPath": "/blue-and-green-sneaker",
+    "price": 11.00
+  },
+  "buildYourOwnComputer": {
+    "id": "74",
+    "name": "Build your own computer",
+    "urlPath": "/build-your-own-computer",
+    "price": 1200.00
+  }
+}

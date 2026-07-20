@@ -26,6 +26,13 @@ export class NavigationComponent extends BaseComponent {
   }
 
   /**
+   * Navigates directly to the home page URL (alias for navigateToHome).
+   */
+  public async navigateHome(): Promise<void> {
+    await this.navigateToHome();
+  }
+
+  /**
    * Navigates to the Login page via the header.
    */
   public async navigateToLogin(): Promise<void> {

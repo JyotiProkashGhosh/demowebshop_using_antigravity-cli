@@ -21,7 +21,8 @@ export class BasePage {
    * @param url Absolute or relative URL path
    */
   public async open(url: string): Promise<Response | null> {
-    const targetUrl = url.startsWith('http') ? url : `${config.baseUrl}${url.startsWith('/') ? url : `/${url}`}`;
+    let targetUrl = url.startsWith('http') ? url : `${config.baseUrl}${url.startsWith('/') ? url : `/${url}`}`;
+    targetUrl = targetUrl.replace(/([^:]\/)\/+/g, '$1');
     logger.info(`Navigating to URL: ${targetUrl}`);
     try {
       return await this.page.goto(targetUrl, {

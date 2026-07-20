@@ -51,7 +51,7 @@ export class LoginPage extends BasePage {
     this.passwordValidationError = this.page.locator('[data-valmsg-for="Password"]');
 
     // Profile target
-    this.loggedInCustomerLink = this.page.locator('.account');
+    this.loggedInCustomerLink = this.page.locator('.header-links .account').first();
   }
 
   /**

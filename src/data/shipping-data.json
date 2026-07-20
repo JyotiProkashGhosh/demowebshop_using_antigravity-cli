@@ -1,0 +1,20 @@
+{
+  "validUS": {
+    "country": "United States",
+    "state": "California",
+    "zip": "90210",
+    "expectedMessage": "ground"
+  },
+  "invalidZip": {
+    "country": "United States",
+    "state": "California",
+    "zip": "invalid_zip_code",
+    "expectedMessage": "error"
+  },
+  "international": {
+    "country": "India",
+    "state": "",
+    "zip": "700001",
+    "expectedMessage": "ground"
+  }
+}

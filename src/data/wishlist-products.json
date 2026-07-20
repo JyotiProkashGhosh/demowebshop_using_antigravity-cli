@@ -1,0 +1,14 @@
+{
+  "wishlistSneaker": {
+    "key": "sneaker",
+    "name": "Blue and green Sneaker",
+    "urlPath": "/blue-and-green-sneaker",
+    "price": 11.00
+  },
+  "wishlistSmartphone": {
+    "key": "smartphone",
+    "name": "Smartphone",
+    "urlPath": "/smartphone",
+    "price": 100.00
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "nonExistent": {
+    "keyword": "XYZ123NonExistentProduct",
+    "expectedMessage": "No products were found that match your criteria."
+  },
+  "numbersOnly": {
+    "keyword": "99999999",
+    "expectedMessage": "No products were found that match your criteria."
+  },
+  "emojisOnly": {
+    "keyword": "🍎🐶🐱",
+    "expectedMessage": "No products were found that match your criteria."
+  },
+  "symbolsOnly": {
+    "keyword": "!@#$%^&*",
+    "expectedMessage": "No products were found that match your criteria."
+  }
+}

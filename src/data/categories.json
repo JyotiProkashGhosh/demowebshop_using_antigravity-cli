@@ -1,0 +1,40 @@
+{
+  "books": {
+    "name": "Books",
+    "path": "/books"
+  },
+  "computers": {
+    "name": "Computers",
+    "path": "/computers",
+    "subCategories": ["Desktops", "Notebooks", "Accessories"]
+  },
+  "notebooks": {
+    "name": "Notebooks",
+    "path": "/notebooks"
+  },
+  "electronics": {
+    "name": "Electronics",
+    "path": "/electronics",
+    "subCategories": ["Camera, photo", "Cell phones"]
+  },
+  "cellphones": {
+    "name": "Cell phones",
+    "path": "/cell-phones"
+  },
+  "apparel": {
+    "name": "Apparel & Shoes",
+    "path": "/apparel-shoes"
+  },
+  "digitaldownloads": {
+    "name": "Digital downloads",
+    "path": "/digital-downloads"
+  },
+  "jewelry": {
+    "name": "Jewelry",
+    "path": "/jewelry"
+  },
+  "giftcards": {
+    "name": "Gift Cards",
+    "path": "/gift-cards"
+  }
+}

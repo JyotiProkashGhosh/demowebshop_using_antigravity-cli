@@ -1,0 +1,22 @@
+{
+  "zeroQty": {
+    "qty": "0",
+    "expectedMessage": "Quantity should be positive"
+  },
+  "negativeQty": {
+    "qty": "-5",
+    "expectedMessage": "Quantity should be positive"
+  },
+  "decimalQty": {
+    "qty": "1.5",
+    "expectedMessage": "Quantity should be positive"
+  },
+  "textQty": {
+    "qty": "abc",
+    "expectedMessage": "Quantity should be positive"
+  },
+  "blankQty": {
+    "qty": "",
+    "expectedMessage": "Quantity should be positive"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "cheapComputerConfigured": {
+    "attributes": [
+      {
+        "id": "product_attribute_72_5_18",
+        "type": "radio",
+        "value": "Slow"
+      },
+      {
+        "id": "product_attribute_72_6_19",
+        "type": "radio",
+        "value": "2 GB"
+      },
+      {
+        "id": "product_attribute_72_3_20",
+        "type": "radio",
+        "value": "320 GB"
+      }
+    ]
+  }
+}

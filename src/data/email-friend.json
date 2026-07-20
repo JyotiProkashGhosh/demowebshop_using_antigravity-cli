@@ -1,0 +1,25 @@
+{
+  "validEmailFriend": {
+    "friendEmail": "friend@example.com",
+    "yourEmail": "user@example.com",
+    "message": "Hey, check out this awesome product I found!"
+  },
+  "invalidFriendEmail": {
+    "friendEmail": "friend-invalid-email",
+    "yourEmail": "user@example.com",
+    "message": "Invalid email formatting test.",
+    "expectedMessage": "Wrong email"
+  },
+  "invalidYourEmail": {
+    "friendEmail": "friend@example.com",
+    "yourEmail": "user-invalid-email",
+    "message": "Invalid sender email formatting test.",
+    "expectedMessage": "Wrong email"
+  },
+  "blankEmails": {
+    "friendEmail": "",
+    "yourEmail": "",
+    "message": "",
+    "expectedMessage": "enter"
+  }
+}
